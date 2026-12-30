@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kcd_mod>
+  <info>
+    <name>Planar Water Reflections</name>
+    <description>Rivers and ponds reflect a mirrored picture of the scene. Needs the PlanarWaterReflections.asi plugin: run the installer.</description>
+    <author>mrtaxerman</author>
+    <version>0.9.0</version>
+    <created_on>2026-12-30</created_on>
+  </info>
+  <supports>
+    <kcd_version>1.9.*</kcd_version>
+  </supports>
+</kcd_mod>
