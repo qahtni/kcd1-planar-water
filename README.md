@@ -10,6 +10,7 @@ Changes: [CHANGELOG.md](CHANGELOG.md).
 
 - Game version 1.9.8. The installer also finds GOG, Epic and Xbox app copies, which I can't test.
 - Known issue with my DLSS mod (2.0.5 and older): the game can crash when you switch the DLSS mode near water. Until the next DLSS mod version fixes it, change the mode away from water.
+- The first time you are near water after installing, the game can freeze for a few seconds in total: it builds some shaders once and keeps them afterwards.
 - Not compatible with other mods that replace `WaterVolume.cfx`.
 
 ## Install

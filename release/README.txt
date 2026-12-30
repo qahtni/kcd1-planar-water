@@ -74,6 +74,8 @@ GOOD TO KNOW
 - Known issue with my DLSS mod (2.0.5 and older): the game can crash when you
   switch the DLSS mode near water. Until the next DLSS mod version fixes it,
   change the mode away from water.
+- The first time you are near water after installing, the game can freeze for
+  a few seconds in total: it builds some shaders once and keeps them afterwards.
 - Does not work together with other mods that replace WaterVolume.cfx.
 - No game file is replaced.
 
