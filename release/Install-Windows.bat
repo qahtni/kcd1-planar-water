@@ -57,10 +57,14 @@ if not defined MODDIR set "MODDIR=%MODS%\PlanarWaterReflections"
 if not exist "%MODDIR%\Data" mkdir "%MODDIR%\Data" 2>nul
 rem a merged mod folder has a manifest and a readme of its own: they stay
 if exist "%MODDIR%\mod.manifest" (findstr /i /l /c:"Planar Water Reflections" < "%MODDIR%\mod.manifest" >nul 2>nul || goto :manifestdone)
+del /f /q "%MODDIR%\mod.manifest" 2>nul
 copy /y "%SELF%\mod.manifest" "%MODDIR%\mod.manifest" >nul || goto :copyfail
 :manifestdone
+rem del first: a file that is a link into another folder must not change the file there
+del /f /q "%MODDIR%\Data\PlanarWaterReflections.pak" 2>nul
 copy /y "%SELF%\Data\PlanarWaterReflections.pak" "%MODDIR%\Data\PlanarWaterReflections.pak" >nul || goto :copyfail
 if exist "%MODDIR%\README.txt" (findstr /i /l /c:"Planar Water Reflections" < "%MODDIR%\README.txt" >nul 2>nul || goto :readmedone)
+del /f /q "%MODDIR%\README.txt" 2>nul
 copy /y "%SELF%\README.txt" "%MODDIR%\README.txt" >nul
 :readmedone
 set "COPIED=1"
@@ -84,6 +88,7 @@ echo mod_order.txt: added "%NAME%".
 
 rem 3. The plugin and its loader
 :plugin
+del /f /q "%B%\PlanarWaterReflections.asi" 2>nul
 copy /y /b "%SELF%\install\PlanarWaterReflections.asi" "%B%\PlanarWaterReflections.asi" >nul || goto :copyfail
 del /q "%B%\PlanarWaterReflections.log" 2>nul
 if not exist "%B%\PlanarWaterReflections.ini" copy /y /b "%SELF%\install\PlanarWaterReflections.ini" "%B%\PlanarWaterReflections.ini" >nul || goto :copyfail
@@ -91,9 +96,11 @@ echo Plugin: %BN%\PlanarWaterReflections.asi copied.
 call :loader dinput8.dll
 call :loader version.dll
 if defined LOADERR goto :copyfail
+del /f /q "%B%\Ultimate-ASI-Loader-LICENSE.txt" 2>nul
 copy /y "%SELF%\install\Ultimate-ASI-Loader-LICENSE.txt" "%B%\Ultimate-ASI-Loader-LICENSE.txt" >nul 2>nul
 
 :uninstaller
+del /f /q "%GAME%\PlanarWaterReflections-Uninstall.bat" 2>nul
 copy /y "%SELF%\Uninstall-Windows.bat" "%GAME%\PlanarWaterReflections-Uninstall.bat" >nul && echo Uninstaller copied to the game folder: PlanarWaterReflections-Uninstall.bat
 echo.
 echo Done. Start the game; the first start builds the new water shader once.
@@ -106,6 +113,7 @@ exit /b 0
 set "CUR="
 if exist "%B%\%~1" for %%I in ("%B%\%~1") do set "CUR=%%~zI"
 if defined CUR if not "%CUR%"=="%UAL_SIZE%" (echo Loader: %BN%\%~1 is already there and is a different file. Left alone.& exit /b)
+del /f /q "%B%\%~1" 2>nul
 copy /y /b "%SELF%\install\version.dll" "%B%\%~1" >nul || (set "LOADERR=1" & exit /b)
 echo Loader: %BN%\%~1 copied (Ultimate ASI Loader).
 exit /b

@@ -65,8 +65,8 @@ else
     [ -n "$MODDIR" ] || MODDIR=$MODS/PlanarWaterReflections
     # a merged mod folder has a manifest and a readme of its own: they stay
     ours() { [ ! -e "$MODDIR/$1" ] || grep -qsi 'Planar Water Reflections' "$MODDIR/$1"; }
-    mkdir -p "$MODDIR/Data" && { ! ours mod.manifest || cp -f "$SELF/mod.manifest" "$MODDIR/"; } && { ! ours README.txt || cp -f "$SELF/README.txt" "$MODDIR/"; } &&
-      cp -f "$SELF/Data/PlanarWaterReflections.pak" "$MODDIR/Data/" || die "Could not copy the mod to $MODDIR."
+    mkdir -p "$MODDIR/Data" && { ! ours mod.manifest || cp --remove-destination "$SELF/mod.manifest" "$MODDIR/mod.manifest"; } && { ! ours README.txt || cp --remove-destination "$SELF/README.txt" "$MODDIR/README.txt"; } &&
+      cp --remove-destination "$SELF/Data/PlanarWaterReflections.pak" "$MODDIR/Data/PlanarWaterReflections.pak" || die "Could not copy the mod to $MODDIR."
     echo "Mod files: copied to Mods/$(basename "$MODDIR")."
   fi
 fi
@@ -84,8 +84,8 @@ else
   echo "mod_order.txt: added $NAME."
 fi
 
-# 3. The plugin and its loader
-cp -f "$SELF/install/PlanarWaterReflections.asi" "$B/" || die "Could not copy the plugin to $B."
+# 3. The plugin and its loader (--remove-destination: a file that is a link into another folder must not change the file there)
+cp --remove-destination "$SELF/install/PlanarWaterReflections.asi" "$B/PlanarWaterReflections.asi" || die "Could not copy the plugin to $B."
 rm -f "$B/PlanarWaterReflections.log"
 [ -e "$B/PlanarWaterReflections.ini" ] || cp "$SELF/install/PlanarWaterReflections.ini" "$B/" || die "Could not copy the settings file to $B."
 echo "Plugin: $BN/PlanarWaterReflections.asi copied."
@@ -93,8 +93,8 @@ if [ -e "$B/version.dll" ] && [ "$(sha "$B/version.dll")" != "$UAL_SHA" ]; then
   echo "Loader: $BN/version.dll is already there and is a different file. Left alone."
   echo "        If it is an ASI loader, the mod loads through it. Check $BN/PlanarWaterReflections.log after a start."
 else
-  cp -f "$SELF/install/version.dll" "$B/version.dll" || die "Could not copy version.dll to $B."
-  cp -f "$SELF/install/Ultimate-ASI-Loader-LICENSE.txt" "$B/" 2>/dev/null
+  cp --remove-destination "$SELF/install/version.dll" "$B/version.dll" || die "Could not copy version.dll to $B."
+  cp --remove-destination "$SELF/install/Ultimate-ASI-Loader-LICENSE.txt" "$B/Ultimate-ASI-Loader-LICENSE.txt" 2>/dev/null
   echo "Loader: $BN/version.dll copied (Ultimate ASI Loader)."
 fi
 
@@ -165,7 +165,7 @@ if [ $LO = 0 ]; then
   fi
 fi
 
-cp -f "$SELF/Uninstall-Linux-SteamDeck.sh" "$GAME/PlanarWaterReflections-Uninstall.sh" &&
+cp --remove-destination "$SELF/Uninstall-Linux-SteamDeck.sh" "$GAME/PlanarWaterReflections-Uninstall.sh" &&
   echo "Uninstaller copied to the game folder: PlanarWaterReflections-Uninstall.sh"
 echo
 echo "Done. Start the game; the first start builds the new water shader once."

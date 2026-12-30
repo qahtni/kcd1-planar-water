@@ -45,6 +45,10 @@ try {
   Check 'the settings of the player stay on an update' ($RC -eq 0 -and (Get-Content "$g\Bin\Win64\PlanarWaterReflections.ini") -eq 'ViewDistance=0.7')
   Run "$Pkg\Uninstall-Windows.bat" $g; Check '  uninstall removes them' ($RC -eq 0 -and -not (Test-Path "$g\Bin\Win64\PlanarWaterReflections.ini"))
   $g = "$T\fresh"; Game $g; Run $In $g; Check 'fresh install brings the settings file' ($RC -eq 0 -and (Test-Path "$g\Bin\Win64\PlanarWaterReflections.ini"))
+  $g = "$T\links"; Game $g; New-Item -ItemType Directory "$T\store" | Out-Null; Set-Content "$T\store\a" 'mine'
+  $u = [IO.File]::ReadAllBytes("$Pkg\install\version.dll"); $u[$u.Length - 1] = $u[$u.Length - 1] -bxor 1; [IO.File]::WriteAllBytes("$T\store\b", $u); $ual = (Get-FileHash "$Pkg\install\version.dll").Hash
+  New-Item -ItemType HardLink -Path "$g\Bin\Win64\$asi" -Target "$T\store\a" | Out-Null; New-Item -ItemType HardLink -Path "$g\Bin\Win64\version.dll" -Target "$T\store\b" | Out-Null; Run $In $g
+  Check 'hard links at the plugin and loader places: replaced, the files behind them untouched' ($RC -eq 0 -and (Get-Content "$T\store\a") -eq 'mine' -and (Get-FileHash "$T\store\b").Hash -ne $ual -and (Get-FileHash "$g\Bin\Win64\version.dll").Hash -eq $ual -and (Size "$g\Bin\Win64\$asi") -gt 1000)
   $g = "$T\100% game %TEMP% x"; Game $g; Run $In $g
   Check 'folder with percent signs: installs' ($RC -eq 0 -and (Test-Path "$g\Bin\Win64\$asi") -and (Test-Path "$g\Mods\PlanarWaterReflections\Data\PlanarWaterReflections.pak"))
   Run $In $g; Check '  a second time' ($RC -eq 0)

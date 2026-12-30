@@ -27,6 +27,9 @@ check "prefix and launch options as before" 'cmp -s "$REG" "$T/reg0" && cmp -s "
 home; steam; touch "$T/fake/steam"; run "$I"; check "Steam running: installs, says how to set the option" '[ $RC = 0 ] && has "$G/Bin/Win64" && cmp -s "$LC" "$T/lc0" && grep -q "Launch Options, and set it to" "$T/out"'
 home; steam; touch "$T/fake/game"; run "$I"; check "game running: refuses" '[ $RC = 1 ] && [ ! -e "$G/Mods" ]'
 home; steam; echo other > "$G/Bin/Win64/version.dll"; run "$I"; check "foreign version.dll kept" '[ $RC = 0 ] && [ "$(cat "$G/Bin/Win64/version.dll")" = other ]'
+home; steam; mkdir -p "$T/store" "$G/Mods/PlanarWaterReflections/Data"; for f in a b c; do echo mine > "$T/store/$f"; done
+ln "$T/store/a" "$G/Bin/Win64/PlanarWaterReflections.asi"; ln -s "$T/store/b" "$G/PlanarWaterReflections-Uninstall.sh"; ln -s "$T/store/c" "$G/Mods/PlanarWaterReflections/Data/PlanarWaterReflections.pak"; run "$I"
+check "links at the mod's places: replaced, the files behind them untouched" '[ $RC = 0 ] && [ "$(cat "$T/store/a" "$T/store/b" "$T/store/c" | tr "\n" ,)" = "mine,mine,mine," ] && has "$G/Bin/Win64" && [ ! -L "$G/PlanarWaterReflections-Uninstall.sh" ] && [ ! -L "$G/Mods/PlanarWaterReflections/Data/PlanarWaterReflections.pak" ]'
 home; steam; mkdir -p "$G/Mods"; printf 'A\r\nB' > "$G/Mods/mod_order.txt"; echo x > "$G/Bin/Win64/KCDPerf.asi"; run "$I"
 check "mod_order.txt gets the line" '[ "$(tr -d "\r" < "$G/Mods/mod_order.txt" | tr "\n" ,)" = "A,B,PlanarWaterReflections," ]'
 run "$G/PlanarWaterReflections-Uninstall.sh"; check "uninstall leaves the loader for another plugin" '[ $RC = 0 ] && [ -e "$G/Bin/Win64/version.dll" ] && grep -q "version=n,b" "$LC" && [ "$(tr -d "\r" < "$G/Mods/mod_order.txt" | tr "\n" ,)" = "A,B," ]'
