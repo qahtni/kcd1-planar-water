@@ -54,6 +54,16 @@ INSTALL BY HAND
 4. Linux: copy Bin\Win64Shared\d3dcompiler_47.dll next to KingdomCome.exe and
    set the launch option WINEDLLOVERRIDES="version=n,b" %command%
 
+MAC (CROSSOVER)
+There is no installer for the Mac. Install by hand (steps 1 to 3 above), then:
+1. Copy Bin\Win64Shared\d3dcompiler_47.dll next to KingdomCome.exe. Without
+   it the water is flat and brown.
+2. In CrossOver open the bottle > Wine Configuration > Libraries and add
+   "version" (native, then builtin). The Mac installer of my DLSS mod has
+   already done this.
+Tried on one MacBook Air M5 with CrossOver 26.3 (D3DMetal), next to my DLSS
+mod.
+
 SETTINGS
 PlanarWaterReflections.ini next to KingdomCome.exe, explained in the file. If
 the mod costs too much, lower ViewDistance first (0.2, or 0.1), then

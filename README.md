@@ -18,6 +18,7 @@ Changes: [CHANGELOG.md](CHANGELOG.md).
 - **Windows:** extract the archive anywhere and double-click `Install-Windows.bat`.
 - **Vortex:** install and enable the mod, then right-click it > Open in File Manager and double-click `Install-Windows.bat`.
 - **Steam Deck / Linux:** Desktop Mode, exit Steam, run `bash Install-Linux-SteamDeck.sh` in the extracted folder. It also copies the game's own `d3dcompiler_47.dll` next to `KingdomCome.exe`, because Proton's shader compiler can't build the water shader.
+- **Mac (CrossOver):** no installer. Install by hand and copy `Bin/Win64Shared/d3dcompiler_47.dll` next to `KingdomCome.exe`; see `README.txt`. Tried on one MacBook Air M5 with CrossOver 26.3.
 
 By hand: see `README.txt` in the archive. Uninstall: `PlanarWaterReflections-Uninstall` in the game folder.
 
