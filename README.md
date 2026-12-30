@@ -9,7 +9,7 @@ Changes: [CHANGELOG.md](CHANGELOG.md).
 ## Requirements
 
 - Game version 1.9.8. The installer also finds GOG, Epic and Xbox app copies, which I can't test.
-- With my DLSS mod: version 2.0.6 or newer. With older versions the game can crash when you switch the DLSS mode near water.
+- Known issue with my DLSS mod (2.0.5 and older): the game can crash when you switch the DLSS mode near water. Until the next DLSS mod version fixes it, change the mode away from water.
 - Not compatible with other mods that replace `WaterVolume.cfx`.
 
 ## Install
